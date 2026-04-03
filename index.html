@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Target Rush</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <button id="settingsBtn" onclick="toggleSettings()">⚙️ Settings</button>
+
+    <div class="scoreboard">
+        <div id="p1-score">Player 1 (WASD): 0</div>
+        <div id="p2-score">Player 2 (Arrows): 0</div>
+    </div>
+    
+    <div class="game-container">
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+        
+        <div id="startScreen">
+            <h1>Target Rush</h1>
+            <p>Gather targets to score! Avoid the hazards.</p>
+            <div class="button-container">
+                <button onclick="startGame(1)">Time Attack</button>
+                <button onclick="startGame(2)">2P Versus</button>
+                <button onclick="startGame(3)">Vs AI</button>
+                <button onclick="startGame(4)">Co-op Survival</button>
+            </div>
+        </div>
+
+        <div id="settingsScreen" class="hidden">
+            <h2>Settings</h2>
+            
+            <div class="settings-grid">
+                <div class="setting-group">
+                    <label for="winScoreInput">Points to Win:</label>
+                    <input type="number" id="winScoreInput" value="10" min="1" max="100">
+                </div>
+                <div class="setting-group">
+                    <label for="bouncerRateInput">Coins per Red Hazard:</label>
+                    <input type="number" id="bouncerRateInput" value="5" min="1" max="50">
+                </div>
+                <div class="setting-group">
+                    <label for="powerupRateInput">Power-up Spawn (Sec):</label>
+                    <input type="number" id="powerupRateInput" value="5" min="1" max="60">
+                </div>
+                <div class="setting-group">
+                    <label for="aiDifficultySelect">AI Difficulty (Vs AI):</label>
+                    <select id="aiDifficultySelect" class="styled-select">
+                        <option value="easy">Easy</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="hard">Hard</option>
+                        <option value="impossible">Impossible</option>
+                    </select>
+                </div>
+
+                <div class="setting-group">
+                    <label for="terrainToggle">Enable Terrain (Ice/Mud):</label>
+                    <input type="checkbox" id="terrainToggle" checked>
+                </div>
+                <div class="setting-group">
+                    <label for="powerupsToggle">Enable Power-ups:</label>
+                    <input type="checkbox" id="powerupsToggle" checked>
+                </div>
+                <div class="setting-group">
+                    <label for="decoysToggle">Enable Decoy Coins:</label>
+                    <input type="checkbox" id="decoysToggle" checked>
+                </div>
+                <div class="setting-group">
+                    <label for="bouncersToggle">Enable Red Hazards:</label>
+                    <input type="checkbox" id="bouncersToggle" checked>
+                </div>
+                <div class="setting-group">
+                    <label for="lasersToggle">Enable Lasers:</label>
+                    <input type="checkbox" id="lasersToggle" checked>
+                </div>
+                <div class="setting-group">
+                    <label for="blackHolesToggle">Enable Black Holes:</label>
+                    <input type="checkbox" id="blackHolesToggle" checked>
+                </div>
+            </div>
+
+            <button onclick="applySettings()" style="margin-top: 30px;">Apply & Resume</button>
+        </div>
+
+        <div id="gameOverScreen" class="hidden">
+            <h1 id="winnerText">Player Wins!</h1>
+            <p id="survivalStats" class="hidden" style="font-size: 24px; margin-bottom: 20px; color: #ccc;"></p>
+            <button onclick="resetGame()">Play Again</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
